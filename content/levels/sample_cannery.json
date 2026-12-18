@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "id": "sample_cannery",
+  "name": "Old Cannery",
+  "scene_index": 0,
+  "ambient": {
+    "sky_color": "#11151b",
+    "fog_color": "#151a21",
+    "fog_density": 0.008,
+    "sun_energy": 0.35,
+    "ambient_energy": 0.55
+  },
+  "bounds": {
+    "size": [46.0, 4.0, 36.0],
+    "floor_surface": "concrete"
+  },
+  "player_spawn": {
+    "position": [-19.0, 0.2, 13.0],
+    "yaw": 90.0
+  },
+  "lighting": {
+    "ambient_light": 0.68,
+    "dim_light": 0.36,
+    "shadow_polygons": [
+      {
+        "id": "spawn_shadow",
+        "points": [[-21.0, 8.0], [-12.0, 8.0], [-12.0, 16.5], [-21.0, 16.5]],
+        "enabled": true
+      },
+      {
+        "id": "west_nook",
+        "points": [[-9.0, -5.0], [-3.0, -5.0], [-3.0, 0.0], [-9.0, 0.0]],
+        "enabled": true
+      },
+      {
+        "id": "office",
+        "points": [[12.0, -16.5], [21.5, -16.5], [21.5, -9.0], [12.0, -9.0]],
+        "enabled": true,
+        "switch_id": "office_switch"
+      },
+      {
+        "id": "center_pallets",
+        "points": [[3.0, -2.0], [7.0, -2.0], [7.0, 2.0], [3.0, 2.0]],
+        "enabled": true
+      }
+    ],
+    "light_zones": [
+      {
+        "id": "north_dim",
+        "points": [[0.0, 7.0], [10.0, 7.0], [10.0, 15.5], [0.0, 15.5]],
+        "level": 0.35
+      }
+    ]
+  },
+  "surfaces": [
+    {"type": "gravel", "rect": [-22.5, 4.0, -12.0, 17.5]},
+    {"type": "wood", "rect": [-2.0, -8.0, 12.0, 4.0]},
+    {"type": "carpet", "rect": [12.0, -17.5, 22.5, -8.0]},
+    {"type": "metal", "rect": [12.0, 4.0, 22.5, 17.5]},
+    {"type": "gravel", "rect": [-22.5, -17.5, -12.0, -6.0]}
+  ],
+  "geometry": {
+    "walls": [
+      {"start": [-10.0, -12.0], "end": [-10.0, 2.0], "height": 3.2, "thickness": 0.4},
+      {"start": [-10.0, 5.0], "end": [-10.0, 9.0], "height": 3.2, "thickness": 0.4},
+      {"start": [-2.0, -6.0], "end": [10.0, -6.0], "height": 3.0, "thickness": 0.35},
+      {"start": [4.0, 3.0], "end": [4.0, 13.0], "height": 3.0, "thickness": 0.35},
+      {"start": [-14.0, 6.0], "end": [-4.0, 6.0], "height": 3.0, "thickness": 0.35},
+      {"start": [12.0, 8.0], "end": [19.0, 8.0], "height": 3.0, "thickness": 0.35},
+      {"start": [14.0, -12.0], "end": [14.0, -3.0], "height": 3.2, "thickness": 0.4},
+      {"start": [-18.0, -8.0], "end": [-8.0, -8.0], "height": 3.0, "thickness": 0.35},
+      {"start": [0.0, 11.0], "end": [10.0, 11.0], "height": 3.0, "thickness": 0.35},
+      {"start": [6.0, -13.0], "end": [6.0, -9.0], "height": 2.6, "thickness": 0.35}
+    ],
+    "props": [
+      {"type": "crate", "position": [-16.0, 0.6, 2.0], "size": [1.4, 1.2, 1.4]},
+      {"type": "crate", "position": [-14.8, 0.5, 2.4], "size": [1.0, 1.0, 1.0]},
+      {"type": "crate", "position": [1.0, 0.7, -2.0], "size": [1.6, 1.4, 1.6]},
+      {"type": "crate", "position": [8.0, 0.5, 6.0], "size": [1.0, 1.0, 1.0]},
+      {"type": "barrel", "position": [-6.0, 0.6, 12.0], "size": [0.9, 1.2, 0.9]},
+      {"type": "barrel", "position": [17.0, 0.6, 12.0], "size": [0.9, 1.2, 0.9]},
+      {"type": "crate", "position": [17.0, 0.7, -5.0], "size": [1.5, 1.4, 1.5]},
+      {"type": "pallet", "position": [5.0, 0.15, 0.0], "size": [2.4, 0.3, 2.0]},
+      {"type": "crate", "position": [-5.0, 0.5, -11.0], "size": [1.0, 1.0, 1.0]}
+    ]
+  },
+  "enemies": [
+    {
+      "id": "dockhand",
+      "name": "Dockhand",
+      "type": "brute",
+      "spawn": [-6.0, 0.1, 2.0],
+      "yaw": 180.0,
+      "alert": "unaware",
+      "loop": true,
+      "patrol": [
+        {"position": [-6.0, 0.1, 2.0], "wait": 1.4},
+        {"position": [-6.0, 0.1, -4.0], "wait": 1.0},
+        {"position": [3.0, 0.1, -4.0], "wait": 2.0},
+        {"position": [3.0, 0.1, 2.0], "wait": 1.2}
+      ]
+    },
+    {
+      "id": "foreman",
+      "name": "Foreman",
+      "type": "runner",
+      "spawn": [10.0, 0.1, 2.0],
+      "yaw": 0.0,
+      "alert": "unaware",
+      "loop": true,
+      "patrol": [
+        {"position": [10.0, 0.1, 2.0], "wait": 1.8},
+        {"position": [18.0, 0.1, 2.0], "wait": 1.2},
+        {"position": [18.0, 0.1, -2.0], "wait": 2.2},
+        {"position": [10.0, 0.1, -2.0], "wait": 1.0}
+      ]
+    },
+    {
+      "id": "watchman",
+      "name": "Watchman",
+      "type": "brute",
+      "spawn": [17.0, 0.1, -13.0],
+      "yaw": 200.0,
+      "alert": "unaware",
+      "loop": false,
+      "patrol": [
+        {"position": [17.0, 0.1, -13.0], "wait": 999.0}
+      ]
+    },
+    {
+      "id": "runner",
+      "name": "Runner",
+      "type": "runner",
+      "spawn": [-16.0, 0.1, 10.0],
+      "yaw": 0.0,
+      "alert": "unaware",
+      "loop": true,
+      "patrol": [
+        {"position": [-16.0, 0.1, 10.0], "wait": 1.2},
+        {"position": [-4.0, 0.1, 10.0], "wait": 1.6},
+        {"position": [0.0, 0.1, 14.0], "wait": 1.0},
+        {"position": [-16.0, 0.1, 14.0], "wait": 1.4}
+      ]
+    }
+  ],
+  "pickups": [
+    {"id": "pickup_shard", "weapon": "glass_shard", "position": [-17.0, 0.75, 9.0]},
+    {"id": "pickup_pipe", "weapon": "steel_pipe", "position": [-4.0, 0.75, -2.0]},
+    {"id": "pickup_bat", "weapon": "nail_bat", "position": [10.0, 0.75, 4.0]},
+    {"id": "pickup_bottle", "weapon": "empty_bottle", "position": [5.0, 0.75, 14.0]},
+    {"id": "pickup_brick", "weapon": "brick", "position": [16.0, 0.75, -8.0]}
+  ],
+  "objectives": [
+    {
+      "id": "clear_crew",
+      "type": "kill_all",
+      "targets": ["dockhand", "foreman"],
+      "text": "Eliminate the dock crew",
+      "required": true
+    },
+    {
+      "id": "reach_gate",
+      "type": "reach",
+      "zone": "exit",
+      "text": "Reach the loading gate",
+      "required": true
+    },
+    {
+      "id": "ghost",
+      "type": "avoid_detection",
+      "text": "Ghost: never be seen",
+      "required": false
+    }
+  ],
+  "exit_trigger": {
+    "zone": "exit",
+    "position": [20.0, 0.1, -14.0],
+    "radius": 2.0
+  },
+  "checkpoints": [
+    {"position": [-2.0, 0.1, 10.0]},
+    {"position": [10.0, 0.1, -2.0]}
+  ],
+  "light_switches": [
+    {"id": "office_switch", "position": [8.0, 1.1, 12.0], "zone": "office"}
+  ],
+  "videos": {
+    "intro": "video/intro"
+  }
+}

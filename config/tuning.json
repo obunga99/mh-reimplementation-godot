@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "simulation": {
+    "tick_hz": 60,
+    "senses_hz": 10,
+    "max_steps_per_frame": 8
+  },
+  "player": {
+    "max_health": 100.0,
+    "radius": 0.34,
+    "height": 1.78,
+    "crouch_height": 1.12,
+    "acceleration": 16.0,
+    "gravity": 24.0,
+    "turn_rate": 12.0,
+    "speeds": {
+      "crouch": 1.1,
+      "walk": 2.45,
+      "sprint": 5.3,
+      "drag": 1.2,
+      "peek": 0.9
+    },
+    "noise_interval": {
+      "crouch": 0.9,
+      "walk": 0.45,
+      "sprint": 0.3,
+      "drag": 0.6
+    },
+    "footstep_radius": {
+      "crouch": 0.5,
+      "walk": 5.5,
+      "sprint": 13.5,
+      "drag": 2.8
+    },
+    "surface_multiplier": {
+      "carpet": 0.4,
+      "concrete": 1.0,
+      "gravel": 1.5,
+      "metal": 1.3,
+      "wood": 0.8
+    },
+    "attack": {
+      "unarmed_damage": 7.0,
+      "range": 1.7,
+      "arc_deg": 80.0,
+      "cooldown": 0.7,
+      "noise_radius": 3.5
+    },
+    "wall_tap": {
+      "radius": 9.0,
+      "cooldown": 1.1,
+      "reach": 2.4
+    },
+    "throw": {
+      "range": 15.0,
+      "noise_radius": 12.0,
+      "flight_speed": 13.0
+    },
+    "damage": {
+      "invuln_time": 0.55
+    },
+    "peek": {
+      "probe_distance": 0.85,
+      "lateral_shift": 0.8,
+      "max_yaw_deg": 16.0,
+      "probe_offset": 0.55
+    },
+    "drag": {
+      "follow_distance": 1.15,
+      "max_distance": 2.2
+    },
+    "execution": {
+      "range": 1.95,
+      "behind_dot": -0.2,
+      "move_cancel_distance": 0.7,
+      "hold_cancel_distance": 2.6,
+      "interrupt_damage": true
+    },
+    "checkpoint_radius": 1.6,
+    "pickup_radius": 1.4,
+    "interact_range": 2.2
+  },
+  "camera": {
+    "distance": 4.3,
+    "height": 1.95,
+    "pitch_deg": -16.0,
+    "min_pitch_deg": -58.0,
+    "max_pitch_deg": 32.0,
+    "fov": 65.0,
+    "first_person_fov": 74.0,
+    "mouse_sensitivity": 0.0023,
+    "gamepad_sensitivity": 2.4,
+    "touch_sensitivity": 0.0032,
+    "auto_align_delay": 1.3,
+    "auto_align_speed": 1.7,
+    "collision_margin": 0.22,
+    "smooth": 14.0,
+    "first_person_head_height": 1.62
+  },
+  "sight": {
+    "base_range": 30.0,
+    "cone_deg": 90.0,
+    "dim_threshold": 0.55,
+    "dim_range_floor": 0.42,
+    "eye_height": 1.55,
+    "target_height": 1.15,
+    "body_range": 17.0,
+    "reaction_time": {
+      "base": 0.6,
+      "min": 0.18,
+      "per_scene": 0.022
+    }
+  },
+  "hearing": {
+    "faint_threshold": 0.3,
+    "audible_threshold": 0.1,
+    "wall_attenuation": 0.55,
+    "max_walls": 2,
+    "shout_radius": 18.0,
+    "sound_memory_time": 2.0
+  },
+  "alert": {
+    "suspicious_time": 2.4,
+    "investigate_time": 6.0,
+    "search_time": 12.0,
+    "hunt_lost_sight_time": 3.0,
+    "search_radius": 6.0,
+    "search_points": 3,
+    "search_point_time": 2.0,
+    "idle_look_time": 2.2,
+    "arrive_radius": 1.2,
+    "shout_cooldown": 5.0
+  },
+  "execution": {
+    "tier_thresholds": [3.0, 5.0],
+    "tier_names": ["Hasty", "Violent", "Gruesome"],
+    "tier_gore": [0.25, 0.6, 1.0],
+    "tier_score": [0.35, 0.7, 1.0],
+    "durations": [1.5, 2.3, 3.4],
+    "cutscene": {
+      "distance": 3.4,
+      "height": 1.25,
+      "side_offset": 1.7,
+      "fov": 52.0,
+      "grain_boost": 0.45
+    }
+  },
+  "weapons": {
+    "glass_shard": {
+      "display_name": "Glass Shard",
+      "color": "green",
+      "noise_radius": 0.0,
+      "damage": 55.0,
+      "uses": 1,
+      "can_execute": true,
+      "throwable": false,
+      "melee_range": 1.45
+    },
+    "steel_pipe": {
+      "display_name": "Steel Pipe",
+      "color": "blue",
+      "noise_radius": 4.5,
+      "damage": 34.0,
+      "uses": 4,
+      "can_execute": true,
+      "throwable": false,
+      "melee_range": 1.7
+    },
+    "nail_bat": {
+      "display_name": "Nail Bat",
+      "color": "red",
+      "noise_radius": 9.5,
+      "damage": 58.0,
+      "uses": 3,
+      "can_execute": true,
+      "throwable": false,
+      "melee_range": 1.75
+    },
+    "empty_bottle": {
+      "display_name": "Empty Bottle",
+      "color": "yellow",
+      "noise_radius": 3.0,
+      "damage": 5.0,
+      "uses": 1,
+      "can_execute": true,
+      "throwable": true,
+      "melee_range": 1.3
+    },
+    "brick": {
+      "display_name": "Brick",
+      "color": "yellow",
+      "noise_radius": 4.0,
+      "damage": 12.0,
+      "uses": 1,
+      "can_execute": true,
+      "throwable": true,
+      "melee_range": 1.3
+    }
+  },
+  "ai": {
+    "speeds": {
+      "patrol": 1.25,
+      "investigate": 2.0,
+      "hunt": 4.35,
+      "search": 1.7
+    },
+    "turn_rate": 8.0,
+    "acceleration": 12.0,
+    "attack_range": 1.55,
+    "attack_windup": 0.45,
+    "attack_damage": 17.0,
+    "attack_cooldown": 1.15,
+    "whistle_interval": [7.0, 16.0],
+    "stuck_time": 1.0,
+    "avoid_probe": 1.5,
+    "avoid_refresh": 0.12,
+    "avoid_turn_deg": 55.0,
+    "patrol_wait_default": 1.5,
+    "idle_whistle_noise_time": 1.2,
+    "attack_damage_reach_bonus": 0.75,
+    "search_travel_timeout": 7.0,
+    "search_switch_timeout": 9.0,
+    "search_switch_use_radius": 1.5,
+    "search_switch_max_distance": 22.0,
+    "types": {
+      "brute": {"health": 100.0, "speed_mult": 0.94, "damage_mult": 1.15},
+      "runner": {"health": 70.0, "speed_mult": 1.08, "damage_mult": 0.9}
+    },
+    "default_type": "brute",
+    "difficulty": {
+      "speed_per_scene": 0.018,
+      "max_speed_mult": 1.32,
+      "reaction_per_scene": 0.015,
+      "min_reaction": 0.16,
+      "shadow_check_from_scene": 10,
+      "light_switch_from_scene": 14,
+      "extra_search_points": 2
+    }
+  },
+  "shadow": {
+    "sample_radius": 0.3,
+    "sample_count": 5
+  },
+  "radar": {
+    "range": 32.0,
+    "radius_px": 112.0,
+    "arrow_size": 8.0,
+    "margin": 22.0,
+    "noise_show_time": 1.1
+  },
+  "scoring": {
+    "weights": {
+      "speed": 0.4,
+      "brutality": 0.3,
+      "stealth": 0.3
+    },
+    "star_thresholds": [0.3, 0.5, 0.68, 0.86],
+    "speed_par_seconds": 180.0,
+    "detection_penalty": 0.22,
+    "alert_penalty": 0.035,
+    "no_execution_brutality": 0.15,
+    "kill_brutality_floor": 0.1
+  },
+  "hud": {
+    "radar_margin": 24.0,
+    "objective_margin": 26.0,
+    "reticle_radius": 46.0,
+    "reticle_thickness": 5.0,
+    "notice_seconds": 8.0
+  },
+  "fx": {
+    "grain": 0.35,
+    "scanlines": 0.22,
+    "static": 0.06,
+    "low_health_threshold": 0.35,
+    "damage_flash": 0.5
+  },
+  "video": {
+    "skippable": true,
+    "bus": "Video",
+    "skip_hint_seconds": 4.0
+  },
+  "touch": {
+    "button_size": 88.0,
+    "min_scale": 0.65,
+    "max_scale": 1.8,
+    "stick_radius": 58.0,
+    "look_radius": 150.0,
+    "look_area_ratio": 0.55,
+    "default_layout": {
+      "stick": [0.11, 0.76, 1.0],
+      "look": [0.62, 0.5, 1.0],
+      "attack": [0.86, 0.74, 1.0],
+      "execute": [0.76, 0.84, 1.0],
+      "interact": [0.88, 0.58, 0.95],
+      "crouch": [0.7, 0.64, 0.95],
+      "sprint": [0.79, 0.52, 0.95],
+      "peek": [0.62, 0.74, 0.9],
+      "pause": [0.94, 0.12, 0.8],
+      "tap": [0.6, 0.87, 0.85],
+      "throw": [0.5, 0.88, 0.85]
+    }
+  },
+  "campaign": {
+    "main_scenes": 20,
+    "bonus_scenes": 4,
+    "generated_arena_base_size": 38.0,
+    "generated_arena_growth": 2.5,
+    "generated_enemies_min": 3,
+    "generated_enemies_max": 6,
+    "generated_pickups": 3
+  }
+}

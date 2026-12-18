@@ -1,0 +1,27 @@
+# Godot
+.godot/
+*.import
+export.cfg
+*.translation
+
+# Build output
+build/
+*.pck
+*.zip
+*.apk
+*.aab
+*.exe
+*.x86_64
+*.keystore
+
+# User-supplied original game data — never part of this project or its builds.
+# The game reads these from the platform Manhunt folder at runtime.
+/audio/
+/levels/
+/pictures/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.tmp
+larpcode
