@@ -25,3 +25,7 @@ build/
 Thumbs.db
 *.tmp
 larpcode
+.aider*
+# Local tool artifacts (not part of the project)
+*.deb
+opencode.json

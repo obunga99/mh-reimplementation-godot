@@ -140,6 +140,23 @@ headless Godot 4.4.1: Linux, Windows, and Android exports. Export presets are in
 `export_presets.cfg`. Trigger via push to `main` or manual
 (`workflow_dispatch`). Artifacts are uploaded under `build/`.
 
+### Local builds (Linux and Windows)
+
+The export presets in `export_presets.cfg` cover Linux, Windows Desktop, and
+Android. To build locally (Linux and Windows only):
+
+1. Install Godot 4.4.1 (stable) for your platform.
+2. Open the project folder in the Godot editor.
+3. Choose **Project → Export…**, select the **Linux** or **Windows Desktop**
+   preset, and click **Export**.
+4. The binaries are written to the paths in the preset:
+   - Linux: `build/linux/manhunt.x86_64`
+   - Windows: `build/windows/manhunt.exe`
+   - Android: `build/android/manhunt.apk`
+
+The Android build needs the Android SDK/NDK; the GitHub Actions workflow builds
+all three targets without local SDK setup.
+
 ## Status report
 
 See `DECISIONS.md` for assumptions and defaults; `manhunt-reimplementation-prompt.md`
