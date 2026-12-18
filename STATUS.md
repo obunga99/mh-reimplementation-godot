@@ -38,3 +38,7 @@
   `godot --headless --path . --import`.
 - User data still requires the Manhunt folder / manifest for real assets;
   without it the game runs on placeholders.
+
+## Published
+
+- Remote: https://github.com/obunga99/mh-reimplementation-godot (branch `main`).
