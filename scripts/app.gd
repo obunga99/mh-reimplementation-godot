@@ -85,7 +85,7 @@ func _boot() -> void:
 
 
 func _enter_startup_flow() -> void:
-	if not SaveManager.intro_seen():
+	if not _smoke_mode and not SaveManager.intro_seen():
 		if AssetProvider.video_available(INTRO_VIDEO_ID):
 			var stream := AssetProvider.load_video(INTRO_VIDEO_ID)
 			if stream != null:
@@ -231,7 +231,7 @@ func start_scene(index: int) -> void:
 	var videos = level.get("videos", {})
 	if typeof(videos) == TYPE_DICTIONARY:
 		video_id = str(videos.get("intro", ""))
-	if video_id != "":
+	if video_id != "" and not _smoke_mode:
 		if AssetProvider.video_available(video_id):
 			var stream := AssetProvider.load_video(video_id)
 			if stream != null:

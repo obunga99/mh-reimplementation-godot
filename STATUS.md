@@ -22,13 +22,25 @@
   `docs/level_schema.md`, `tools/convert_videos.sh`, `tools/convert_videos.bat`.
 - Godot 4.4.1 headless binary installed at `~/godot/godot` (outside the repo).
 
+## Verified (this session)
+
+- Full test suite re-run: 281 checks, 0 failed.
+- Headless smoke test re-run: pass (menu -> scene select -> world -> hud ->
+  teardown).
+- `tools/convert_videos.sh` now recurses into subfolders (find) and is
+  ffmpeg-noninteractive (`-y`, `-nostdin`, stdin redirect); verified against
+  an empty tree ("No .bik files found", exit 0) and a nested `.bik`.
+- Touch-control editor persistence is wired end-to-end in code:
+  `scripts/ui/touch_editor.gd` reads `SaveManager.touch_layout`, writes via
+  `SaveManager.set_touch_control(...)` + `save()` on release, resets via
+  `reset_touch_layout(true)`; opened/closed from `scripts/app.gd`. Covered by
+  `tests/test_persistence.gd`. Only on-device verification remains.
+
 ## Next
 
-- Re-run the full test suite and smoke test after any further engine change.
-- Wire the touch-control editor persistence end-to-end (already covered by
-  tests) and verify on-device.
 - Export presets / CI: trigger `.github/workflows/build.yml` and confirm the
-  Linux/Windows/Android artifacts.
+  Linux/Windows/Android artifacts. (Local export needs the ~1 GB Godot export
+  templates; CI builds all three targets without local setup.)
 
 ## Risks
 
